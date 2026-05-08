@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sidekick Task</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; text-align: center; padding: 40px 20px; background: #eef2ff; color: #1e1b4b; }
+    h1 { font-size: 24px; margin-bottom: 12px; }
+    p { font-size: 14px; color: #4b5563; margin-bottom: 24px; }
+    a { display: inline-block; padding: 12px 24px; background: #6366f1; color: #fff; border-radius: 12px; text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>📋 Opening Sidekick…</h1>
+  <p id="status">Redirecting to Sidekick app…</p>
+  <a id="fallback" href="#">Open in Sidekick</a>
+  <script>
+    (function () {
+      var d = new URLSearchParams(location.search).get('d');
+      var fallback = document.getElementById('fallback');
+      var status = document.getElementById('status');
+      if (d) {
+        var url = 'taskapp://import?d=' + encodeURIComponent(d);
+        fallback.href = url;
+        try {
+          window.location.href = url;
+          setTimeout(function () {
+            status.textContent = 'Sidekick does not appear to be installed.';
+          }, 2000);
+        } catch (e) {}
+      } else {
+        status.textContent = 'No task data found in the link.';
+        fallback.style.display = 'none';
+      }
+    })();
+  </script>
+</body>
+</html>

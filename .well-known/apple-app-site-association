@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "5URGVGR25P.com.taskapp.app",
+        "paths": ["*"]
+      }
+    ]
+  }
+}
